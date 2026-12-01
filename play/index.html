@@ -46484,7 +46484,7 @@ addCdAnnulus(58, 59.5, cdMirrorMat, z);
 
       <p id="rgbGateError" class="mt-3 h-4 text-[11px] font-semibold text-rose-500 opacity-0 transition-opacity"></p>
 
-      <button type="button" id="btnPlayGateAction" class="hidden">開始聆聽 · PLAY</button>
+      <button type="button" id="btnPlayGateAction" class="hidden">進入專輯 · ENTER</button>
       <button type="button" id="btnResetRgbCode" class="hidden mt-3 text-[11px] text-slate-400 hover:text-slate-600 underline underline-offset-4 cursor-pointer bg-transparent border-none">
         重新輸入通行碼
       </button>
@@ -46819,7 +46819,10 @@ addCdAnnulus(58, 59.5, cdMirrorMat, z);
         if (errEl) errEl.style.opacity = "0";
         if (hintEl) hintEl.textContent = "三原色光場同步完成";
         spawnPrismBurst();
-        startRealPlayback();
+        if (window.__huePlayControls && typeof window.__huePlayControls.setPlayingState === "function") {
+          window.__huePlayControls.setPlayingState(false);
+        }
+        updateMediaSession();
         setTimeout(function () {
           if (gateEl) gateEl.classList.add("is-unlocked");
         }, 460);
